@@ -1,0 +1,12 @@
+{
+  "watch": ["src"],
+  "ext": "js,json",
+  "ignore": [
+    "data/db.json",
+    "data/tmp/**/*",
+    "data/**/*.mp4",
+    "data/**/*.jpg",
+    "data/**/*.png",
+    "data/**/*.json"
+  ]
+}

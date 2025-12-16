@@ -1,0 +1,51 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "description": "Sentinel POS AI backend API (multi-tenant, role-based)",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test \"tests/**/*.test.js\" && node ./scripts/posSyncTest.js",
+    "test:api": "node --test \"tests/**/*.test.js\"",
+    "migrate:json-to-pg": "node ./scripts/migrateJsonToPostgres.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "node prisma/seed.js",
+    "db:migrate": "prisma migrate dev",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "plans:sync": "node scripts/syncPlans.js",
+    "plans:align-tenants": "node scripts/alignTenantPlans.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.678.0",
+    "@prisma/client": "^5.18.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "fs-extra": "^11.3.2",
+    "helmet": "^7.2.0",
+    "jpeg-js": "^0.4.4",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.1",
+    "mp4-parser": "^0.3.0",
+    "node-cron": "^3.0.3",
+    "stripe": "^14.0.0",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11",
+    "prisma": "^5.18.0",
+    "supertest": "^7.1.4"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  }
+}

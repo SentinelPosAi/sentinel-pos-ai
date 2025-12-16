@@ -1,0 +1,56 @@
+import { useEffect, useState } from 'react';
+import { apiRequest } from '../api.js';
+import { useAuth } from '../auth.jsx';
+import { Card, Pill, Table } from '../components/Layout.jsx';
+
+export default function Suspicious() {
+  const { auth } = useAuth();
+  const [events, setEvents] = useState([]);
+  const [status, setStatus] = useState('');
+
+  const load = async (selectedStatus) => {
+    const query = selectedStatus ? `?status=${selectedStatus}` : '';
+    const data = await apiRequest(`/api/suspicious-events${query}`, { token: auth.token });
+    setEvents(data);
+  };
+
+  useEffect(() => {
+    if (auth?.token) load(status);
+  }, [auth, status]);
+
+  const markReviewed = async (id) => {
+    await apiRequest(`/api/suspicious-events/${id}`, { method: 'PATCH', token: auth.token, body: { status: 'reviewed' } });
+    load(status);
+  };
+
+  return (
+    <div className="stack">
+      <Card title="Suspicious events" subtitle="AI queue">
+        <div className="form-grid" style={{ marginBottom: '0.75rem' }}>
+          <select value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="">All statuses</option>
+            <option value="new">New</option>
+            <option value="reviewed">Reviewed</option>
+            <option value="false_positive">False positive</option>
+          </select>
+        </div>
+        <Table
+          columns={[
+            { key: 'type', label: 'Type' },
+            { key: 'confidenceScore', label: 'Confidence' },
+            { key: 'timestamp', label: 'Timestamp' },
+            { key: 'status', label: 'Status' },
+            { key: 'action', label: 'Action' },
+          ]}
+          data={events.map((e) => ({
+            ...e,
+            confidenceScore: `${Math.round(e.confidenceScore * 100)}%`,
+            status: <Pill tone="warn">{e.status}</Pill>,
+            action: e.status === 'reviewed' ? 'â?"' : <button className="btn btn-secondary" onClick={() => markReviewed(e.id)}>Mark reviewed</button>,
+          }))}
+        />
+      </Card>
+    </div>
+  );
+}
+

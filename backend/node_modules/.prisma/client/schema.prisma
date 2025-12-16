@@ -1,0 +1,677 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum IncidentStatus {
+  NEW
+  IN_REVIEW
+  RESOLVED
+  ESCALATED
+}
+
+enum NotificationLevel {
+  INFO
+  WARNING
+  HIGH
+  CRITICAL
+}
+
+model Tenant {
+  id                    String                 @id @default(cuid())
+  name                  String
+  contactEmail          String?
+  planId                String?
+  billingMode           String?                @default("manual")
+  billingStatus         String?                @default("inactive")
+  stripeCustomerId      String?
+  stripeSubscriptionId  String?
+  status                String?
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @default(now())
+  deletedAt             DateTime?
+  users                 User[]
+  subscriptions         Subscription[]
+  locations             Location[]
+  registers             Register[]
+  posEvents             PosEvent[]
+  suspiciousEvents      SuspiciousEvent[]
+  alertRules            AlertRule[]
+  cameras               Camera[]
+  aiAnalyses            AiAnalysis[]
+  aiAnalysisItems       AiAnalysisItem[]
+  clip12LabsMetas       Clip12LabsMeta[]
+  analyzeRunLogs        AnalyzeRunLog[]
+  twelveLabsUsageLogs   TwelveLabsUsageLog[]
+  cameraMappings        CameraMapping[]
+  toolUsages            ToolUsage[]
+  metrics               Metric[]
+  securityNotifications SecurityNotification[]
+  incidentNotes         IncidentNote[]
+
+  // NEW back-relations
+  cashiers            Cashier[]
+  cameraDetections    CameraDetection[]
+  registerPosMappings RegisterPosMapping[]
+  CameraHeartbeat     CameraHeartbeat[]
+
+  @@index([status])
+  @@index([planId])
+  @@index([createdAt])
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String?
+  email        String    @unique
+  passwordHash String
+  role         String
+  tenantId     String?
+  tenant       Tenant?   @relation(fields: [tenantId], references: [id])
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @default(now())
+  lastLogin    DateTime?
+  deletedAt    DateTime?
+
+  @@index([tenantId])
+  @@index([role])
+  @@index([createdAt])
+}
+
+model Plan {
+  id                       String         @id
+  name                     String
+  price                    Int?
+  features                 String?
+  limits                   Json?
+  isActive                 Boolean        @default(true)
+  canUseAnalyze            Boolean?       @default(false)
+  canUseTwelveLabs         Boolean?       @default(false)
+  canUseWhatsAppAlerts     Boolean?       @default(false)
+  canUseKnowledgeBase      Boolean?       @default(false)
+  canUseReports            Boolean?       @default(false)
+  canUseAiSummaries        Boolean?       @default(false)
+  maxLocations             Int?
+  maxCameraPerLocation     Int?
+  maxCamerasPerLocation    Int?
+  maxRegistersPerLocation  Int?
+  maxUsers                 Int?
+  monthlyAnalyzeLimit      Int?
+  monthlyTwelveLabsMinutes Int?
+  createdAt                DateTime       @default(now())
+  updatedAt                DateTime       @default(now())
+  subscriptions            Subscription[]
+
+  @@index([createdAt])
+}
+
+model Subscription {
+  id               String    @id @default(cuid())
+  tenantId         String
+  planId           String
+  status           String
+  billingMethod    String?   @default("stripe")
+  billingCycleDays Int?      @default(30)
+  notes            String?
+  trialEndDate     DateTime?
+  startsAt         DateTime? @default(now())
+  endsAt           DateTime?
+  nextBillingDate  DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @default(now())
+  tenant           Tenant    @relation(fields: [tenantId], references: [id])
+  plan             Plan      @relation(fields: [planId], references: [id])
+
+  @@index([tenantId])
+  @@index([planId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Location {
+  id        String     @id @default(cuid())
+  tenantId  String
+  name      String
+  address   String?
+  timezone  String?
+  isActive  Boolean?   @default(true)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @default(now())
+  tenant    Tenant     @relation(fields: [tenantId], references: [id])
+  registers Register[]
+  cameras   Camera[]
+
+  // NEW back-relations
+  cashiers Cashier[]
+
+  @@index([tenantId])
+  @@index([createdAt])
+}
+
+model Register {
+  id                  String               @id @default(cuid())
+  tenantId            String
+  locationId          String
+  name                String
+  status              String?
+  apiKey              String?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @default(now())
+  tenant              Tenant               @relation(fields: [tenantId], references: [id])
+  location            Location             @relation(fields: [locationId], references: [id])
+  posEvents           PosEvent[]
+  suspiciousEvents    SuspiciousEvent[]
+  aiAnalysisItems     AiAnalysisItem[]
+  cameraMappings      CameraMapping[]
+  cameras             Camera[]
+  cashiers            Cashier[]
+  registerPosMappings RegisterPosMapping[]
+
+  // NEW back-relations
+  cameraDetections CameraDetection[]
+
+  @@index([tenantId])
+  @@index([locationId])
+  @@index([createdAt])
+}
+
+model PosEvent {
+  id              String           @id @default(cuid())
+  tenantId        String
+  locationId      String
+  registerId      String
+  cashierId       String?
+  eventType       String
+  amount          Float?
+  metadata        Json?
+  timestamp       DateTime
+  tenant          Tenant           @relation(fields: [tenantId], references: [id])
+  register        Register         @relation(fields: [registerId], references: [id])
+  aiAnalysisItems AiAnalysisItem[]
+
+  // NEW back-relations
+  cameraDetections CameraDetection[]
+
+  @@index([tenantId, timestamp])
+  @@index([registerId, timestamp])
+}
+
+model SuspiciousEvent {
+  id                  String            @id @default(cuid())
+  tenantId            String
+  locationId          String
+  registerId          String
+  cameraId            String?
+  cashierId           String?
+  posEventId          String?
+  type                String
+  confidenceScore     Float?
+  videoClipUrl        String?
+  thumbnailUrl        String?
+  clipStorageKey      String?
+  thumbnailStorageKey String?
+  status              String?
+  notes               String?
+  timestamp           DateTime
+  processingMs        Int?
+  aiLabels            Json?
+  aiSummary           String?
+  aiDemo              Boolean?
+  aiLastUpdatedAt     DateTime?
+  tenant              Tenant            @relation(fields: [tenantId], references: [id])
+  register            Register          @relation(fields: [registerId], references: [id])
+  camera              Camera?           @relation(fields: [cameraId], references: [id])
+  aiAnalyses          AiAnalysis[]
+  aiAnalysisItems     AiAnalysisItem[]
+  cameraDetections    CameraDetection[]
+
+  @@index([tenantId, timestamp])
+  @@index([registerId, timestamp])
+  @@index([status])
+  @@index([cameraId])
+}
+
+model AiAnalysis {
+  id                String           @id @default(cuid())
+  tenantId          String
+  suspiciousEventId String
+  sourceType        String?
+  sourceId          String?
+  status            String?
+  riskLevel         String?
+  summary           String?
+  notes             String?
+  provider          String?
+  providerJobId     String?
+  providerTaskId    String?
+  startedAt         DateTime?
+  completedAt       DateTime?
+  createdAt         DateTime         @default(now())
+  createdByUserId   String?
+  summaryText       String?
+  highRiskCount     Int              @default(0)
+  mediumRiskCount   Int              @default(0)
+  lowRiskCount      Int              @default(0)
+  tenant            Tenant           @relation(fields: [tenantId], references: [id])
+  suspiciousEvent   SuspiciousEvent  @relation(fields: [suspiciousEventId], references: [id])
+  items             AiAnalysisItem[]
+
+  @@index([tenantId])
+  @@index([tenantId, createdAt])
+  @@index([suspiciousEventId])
+  @@index([tenantId, status], name: "ai_analysis_tenant_status_idx")
+  @@index([tenantId, sourceType, sourceId], name: "ai_analysis_source_idx")
+}
+
+model AiAnalysisItem {
+  /// AI-detected incident marker tied to a suspicious clip with start/end offsets for snippet playback.
+  id                       String                 @id @default(cuid())
+  tenantId                 String
+  aiAnalysisId             String
+  suspiciousEventId        String
+  cameraId                 String?
+  registerId               String?
+  posEventId               String?
+  behaviorType             String
+  riskCategory             String
+  riskLevel                String?
+  status                   IncidentStatus         @default(NEW)
+  label                    String?
+  description              String?
+  riskScore                Int?
+  eventTimestamp           DateTime
+  clipId                   String?
+  startOffsetSeconds       Float?
+  endOffsetSeconds         Float?
+  startOffsetSec           Float?
+  endOffsetSec             Float?
+  frameStart               Int?
+  frameEnd                 Int?
+  confidence               Float?
+  notes                    String?
+  payload                  Json?
+  visionCustomerPresent    Boolean?
+  visionCashVisible        Boolean?
+  visionDrawerOpenVisible  Boolean?
+  visionHandToDrawerOrTill Boolean?
+  visionHandToPocketOrBody Boolean?
+  visionHandToCustomer     Boolean?
+  visionNotes              String?
+  visionStatus             String?
+  createdAt                DateTime               @default(now())
+  updatedAt                DateTime               @updatedAt
+  tenant                   Tenant                 @relation(fields: [tenantId], references: [id])
+  aiAnalysis               AiAnalysis             @relation(fields: [aiAnalysisId], references: [id])
+  suspiciousEvent          SuspiciousEvent        @relation(fields: [suspiciousEventId], references: [id])
+  register                 Register?              @relation(fields: [registerId], references: [id])
+  posEvent                 PosEvent?              @relation(fields: [posEventId], references: [id])
+  incidentNotes            IncidentNote[]
+  securityNotifications    SecurityNotification[]
+
+  @@index([tenantId, eventTimestamp])
+  @@index([tenantId, aiAnalysisId], name: "ai_analysis_item_analysis_idx")
+  @@index([tenantId, riskLevel], name: "ai_analysis_item_risk_idx")
+  @@index([aiAnalysisId])
+  @@index([suspiciousEventId])
+  @@index([registerId])
+  @@index([cameraId])
+  @@index([behaviorType])
+  @@index([riskCategory])
+}
+
+model AlertRule {
+  id        String   @id @default(cuid())
+  tenantId  String
+  type      String
+  threshold Int
+  channels  Json?
+  isActive  Boolean? @default(true)
+  severity  String?  @default("medium")
+  createdAt DateTime @default(now())
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId])
+  @@index([isActive])
+  @@index([createdAt])
+}
+
+model PaymentRecord {
+  id          String   @id @default(cuid())
+  tenantId    String
+  planId      String
+  amountCents Int
+  currency    String?
+  status      String?
+  type        String?
+  method      String?  @default("stripe")
+  reference   String?
+  notes       String?
+  createdAt   DateTime @default(now())
+
+  @@index([tenantId, createdAt])
+  @@index([status])
+  @@index([type])
+}
+
+model NotificationLog {
+  id            String   @id @default(cuid())
+  tenantId      String
+  channel       String
+  severity      String?
+  subject       String?
+  body          String?
+  providerReady Boolean?
+  result        String?
+  createdAt     DateTime @default(now())
+
+  @@index([tenantId, createdAt])
+  @@index([channel])
+  @@index([result])
+}
+
+model IncidentNote {
+  id         String   @id @default(cuid())
+  tenantId   String
+  incidentId String
+  userId     String?
+  text       String
+  createdAt  DateTime @default(now())
+
+  incident AiAnalysisItem @relation(fields: [incidentId], references: [id])
+  tenant   Tenant         @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId])
+  @@index([incidentId])
+}
+
+model NotificationJob {
+  id          String   @id @default(cuid())
+  tenantId    String
+  alertRuleId String?
+  eventId     String?
+  type        String
+  channels    String
+  status      String   @default("pending")
+  error       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId, createdAt])
+  @@index([status])
+}
+
+model NotificationUsage {
+  id           String   @id @default(cuid())
+  tenantId     String
+  date         String
+  instantCount Int      @default(0)
+  digestCount  Int      @default(0)
+  updatedAt    DateTime @updatedAt
+
+  @@index([tenantId, date])
+}
+
+model DigestLog {
+  id       String   @id @default(cuid())
+  tenantId String
+  type     String
+  sentAt   DateTime @default(now())
+  meta     Json?
+
+  @@index([tenantId, sentAt])
+  @@index([type])
+}
+
+model Clip12LabsMeta {
+  id        String   @id @default(cuid())
+  tenantId  String
+  clipUrl   String
+  indexId   String?
+  assetId   String?
+  taskId    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, clipUrl])
+}
+
+model AnalyzeRunLog {
+  id                        String    @id @default(cuid())
+  tenantId                  String
+  suspiciousEventId         String
+  clipUrl                   String?
+  userId                    String?
+  status                    String?
+  skipReason                String?
+  errorMessage              String?
+  mode                      String
+  usedPos                   Boolean
+  usedVision                Boolean
+  usedTwelveLabs            Boolean
+  posIncidentCount          Int
+  visionIncidentCount       Int
+  twelveLabsIncidentCount   Int
+  totalIncidentCount        Int
+  startedAt                 DateTime  @default(now())
+  completedAt               DateTime?
+  totalDurationMs           Int?
+  posPhaseDurationMs        Int?
+  visionPhaseDurationMs     Int?
+  twelveLabsPhaseDurationMs Int?
+  createdAt                 DateTime  @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+}
+
+model TwelveLabsUsageLog {
+  id                String    @id @default(cuid())
+  tenantId          String
+  suspiciousEventId String
+  clipUrl           String?
+  userId            String?
+  behaviorKey       String
+  risk              String
+  segmentCount      Int
+  status            String?
+  skipReason        String?
+  errorMessage      String?
+  startedAt         DateTime  @default(now())
+  completedAt       DateTime?
+  durationMs        Int?
+  mode              String
+  indexId           String?
+  assetId           String?
+  taskId            String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+}
+
+model ToolUsage {
+  id         String   @id @default(cuid())
+  tenantId   String?
+  toolKey    String
+  count      Int      @default(0)
+  lastUsedAt DateTime @default(now())
+
+  tenant Tenant? @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId, toolKey])
+}
+
+model Metric {
+  id                 String   @id @default(cuid())
+  tenantId           String?
+  suspiciousEventId  String?
+  analysisId         String?
+  durationMs         Int?
+  totalIncidentCount Int?
+  timestamp          DateTime @default(now())
+  createdAt          DateTime @default(now())
+
+  tenant Tenant? @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId])
+  @@index([timestamp])
+}
+
+model SecurityNotification {
+  id         String            @id @default(cuid())
+  tenantId   String
+  incidentId String?
+  title      String
+  message    String
+  riskScore  Int?
+  level      NotificationLevel @default(INFO)
+  createdAt  DateTime          @default(now())
+  readAt     DateTime?
+
+  tenant   Tenant          @relation(fields: [tenantId], references: [id])
+  incident AiAnalysisItem? @relation(fields: [incidentId], references: [id])
+
+  @@index([tenantId, createdAt])
+  @@index([incidentId])
+}
+
+model Camera {
+  id                  String               @id @default(cuid())
+  tenantId            String
+  locationId          String
+  registerId          String?
+  name                String
+  ingestProtocol      String?
+  ingestKey           String?              @unique
+  streamUrl           String?
+  preRollMs           Int?
+  postRollMs          Int?
+  status              String?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  lastHeartbeatAt     DateTime?
+  tenant              Tenant               @relation(fields: [tenantId], references: [id])
+  location            Location             @relation(fields: [locationId], references: [id])
+  register            Register?            @relation(fields: [registerId], references: [id])
+  mappings            CameraMapping[]
+  registerPosMappings RegisterPosMapping[]
+  suspiciousEvents    SuspiciousEvent[]
+  cameraHeartbeats    CameraHeartbeat[]
+  cameraDetections    CameraDetection[]
+
+  @@index([tenantId])
+  @@index([locationId])
+  @@index([registerId])
+  @@index([status])
+}
+
+model CameraMapping {
+  id            String   @id @default(cuid())
+  tenantId      String
+  cameraId      String
+  registerId    String
+  registerLabel String?
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  tenant        Tenant   @relation(fields: [tenantId], references: [id])
+  camera        Camera   @relation(fields: [cameraId], references: [id])
+  register      Register @relation(fields: [registerId], references: [id])
+
+  @@unique([tenantId, cameraId, registerId], name: "tenantId_cameraId_registerId")
+  @@index([cameraId])
+  @@index([registerId])
+}
+
+model Cashier {
+  id                String   @id @default(cuid())
+  tenantId          String
+  locationId        String?
+  registerId        String?
+  name              String
+  employeeId        String?
+  status            String?
+  assignedRegisters Json?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  tenant   Tenant    @relation(fields: [tenantId], references: [id])
+  location Location? @relation(fields: [locationId], references: [id])
+  register Register? @relation(fields: [registerId], references: [id])
+
+  @@index([tenantId])
+  @@index([locationId])
+  @@index([registerId])
+  @@index([tenantId, employeeId])
+}
+
+model CameraHeartbeat {
+  id         String   @id @default(cuid())
+  tenantId   String
+  cameraId   String
+  status     String?
+  lastSeenAt DateTime
+  meta       Json?
+  createdAt  DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  camera Camera @relation(fields: [cameraId], references: [id])
+
+  @@index([tenantId, cameraId])
+  @@index([cameraId, lastSeenAt])
+  @@index([tenantId, cameraId, lastSeenAt], name: "camera_heartbeat_latest_idx")
+}
+
+model CameraDetection {
+  id                String   @id @default(cuid())
+  tenantId          String
+  cameraId          String
+  suspiciousEventId String?
+  posEventId        String?
+  type              String?
+  confidence        Float?
+  timestamp         DateTime
+  payload           Json?
+  createdAt         DateTime @default(now())
+
+  tenant          Tenant           @relation(fields: [tenantId], references: [id])
+  camera          Camera           @relation(fields: [cameraId], references: [id])
+  suspiciousEvent SuspiciousEvent? @relation(fields: [suspiciousEventId], references: [id])
+  posEvent        PosEvent?        @relation(fields: [posEventId], references: [id])
+  Register        Register?        @relation(fields: [registerId], references: [id])
+  registerId      String?
+
+  @@index([tenantId, timestamp])
+  @@index([cameraId, timestamp])
+  @@index([suspiciousEventId])
+  @@index([posEventId])
+}
+
+model RegisterPosMapping {
+  id                 String   @id @default(cuid())
+  tenantId           String
+  cameraId           String?
+  registerId         String
+  provider           String?
+  externalRegisterId String?
+  registerLabel      String?
+  config             Json?
+  notes              String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  tenant   Tenant   @relation(fields: [tenantId], references: [id])
+  camera   Camera?  @relation(fields: [cameraId], references: [id])
+  register Register @relation(fields: [registerId], references: [id])
+
+  @@unique([tenantId, registerId, provider], name: "tenant_register_provider_unique")
+  @@unique([tenantId, cameraId, registerId], name: "tenant_camera_register_unique")
+  @@index([tenantId])
+  @@index([registerId])
+  @@index([cameraId])
+}

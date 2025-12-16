@@ -1,0 +1,1876 @@
+{
+  "tenants": [
+    {
+      "id": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "name": "Demo Market",
+      "contactEmail": "owner@demomart.test",
+      "planId": "plan-trial",
+      "billingMode": "manual",
+      "billingStatus": "active",
+      "stripeCustomerId": null,
+      "stripeSubscriptionId": null,
+      "status": "active",
+      "createdAt": "2025-12-14T01:56:32.894Z",
+      "updatedAt": "2025-12-14T01:56:32.894Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "1e6c231f-429a-4ea0-9002-33b4f80df899",
+      "name": "Super Admin",
+      "email": "admin@sentinel.local",
+      "passwordHash": "$2b$10$gTopLub0LVSb7gw4uY8NaODbw.UGm4q14XMnPg7mN8BqNDChisZQG",
+      "role": "super_admin",
+      "tenantId": null,
+      "createdAt": "2025-12-14T01:56:32.894Z"
+    },
+    {
+      "id": "9ff62e7b-0283-49e4-8084-213310010891",
+      "name": "Demo Owner",
+      "email": "owner@demomart.test",
+      "passwordHash": "$2b$10$WBq7lUhXVSjuOsrKPvLyaufXWQM0XYXWPJzZRhfqCd.drZG8AbhO6",
+      "role": "business_user",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "createdAt": "2025-12-14T01:56:32.894Z",
+      "lastLogin": "2025-12-14T01:56:33.462Z",
+      "updatedAt": "2025-12-14T01:56:33.462Z"
+    }
+  ],
+  "locations": [
+    {
+      "id": "d7bde4f7-cb5b-4e94-9486-e6959ccefc8b",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "name": "Downtown",
+      "address": "123 Market St",
+      "timezone": "America/New_York",
+      "isActive": true,
+      "planId": "plan-pro",
+      "createdAt": "2025-12-14T01:56:32.894Z",
+      "updatedAt": "2025-12-14T01:56:32.894Z"
+    }
+  ],
+  "registers": [
+    {
+      "id": "596bd4a6-5426-4102-aafa-20072b4fd66e",
+      "locationId": "d7bde4f7-cb5b-4e94-9486-e6959ccefc8b",
+      "name": "Front Register",
+      "status": "online",
+      "apiKey": "49b077be-e26a-4265-9f21-c8987a3ae50c",
+      "externalProvider": "LOCAL",
+      "externalRegisterId": "POS-REG-001",
+      "externalRegisterLabel": "Front POS",
+      "createdAt": "2025-12-14T01:56:32.894Z",
+      "updatedAt": "2025-12-14T01:56:32.894Z",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "c295764f-d31a-4efb-a68c-48023c6b40c5",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "locationId": "d7bde4f7-cb5b-4e94-9486-e6959ccefc8b",
+      "registerId": "596bd4a6-5426-4102-aafa-20072b4fd66e",
+      "name": "Front Counter Cam",
+      "ingestProtocol": "rtsp",
+      "ingestKey": "e42434f0-362c-4789-80b1-e89c8fede9b5",
+      "streamUrl": "rtsp://demo.sentinel.local/front-counter",
+      "preRollMs": 2500,
+      "postRollMs": 6500,
+      "status": "offline",
+      "createdAt": "2025-12-14T01:56:32.894Z",
+      "updatedAt": "2025-12-14T02:01:34.861Z",
+      "clipDurationSeconds": 10,
+      "lastRestartAttemptAt": "2025-12-14T02:01:34.861Z",
+      "restartAttempts": 1
+    }
+  ],
+  "cameraMappings": [],
+  "posIntegrations": [],
+  "cashiers": [
+    {
+      "id": "f73130cd-df9b-443e-8b6b-82b50b99f6e6",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "name": "Alex Cashier",
+      "employeeId": "EMP-1001",
+      "assignedRegisters": [
+        "596bd4a6-5426-4102-aafa-20072b4fd66e"
+      ],
+      "createdAt": "2025-12-14T01:56:32.894Z"
+    }
+  ],
+  "posEvents": [
+    {
+      "id": "ef888be6-70e7-4019-9d16-9a72a2417caa",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "locationId": "d7bde4f7-cb5b-4e94-9486-e6959ccefc8b",
+      "registerId": "596bd4a6-5426-4102-aafa-20072b4fd66e",
+      "cashierId": "f73130cd-df9b-443e-8b6b-82b50b99f6e6",
+      "eventType": "sale",
+      "amount": 42.35,
+      "metadata": {
+        "items": [
+          "Milk",
+          "Bread",
+          "Eggs"
+        ],
+        "paymentMethod": "card"
+      },
+      "timestamp": "2025-12-14T01:36:32.894Z"
+    },
+    {
+      "id": "04e3659d-1380-4ed0-a385-e94e12424f56",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "locationId": "d7bde4f7-cb5b-4e94-9486-e6959ccefc8b",
+      "registerId": "596bd4a6-5426-4102-aafa-20072b4fd66e",
+      "cashierId": "f73130cd-df9b-443e-8b6b-82b50b99f6e6",
+      "eventType": "refund",
+      "amount": -12.99,
+      "metadata": {
+        "reason": "Damaged item"
+      },
+      "timestamp": "2025-12-14T01:46:32.894Z"
+    },
+    {
+      "id": "c25fd5af-3c6f-4dbf-a6f5-15ad322f5bea",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "locationId": "d7bde4f7-cb5b-4e94-9486-e6959ccefc8b",
+      "registerId": "596bd4a6-5426-4102-aafa-20072b4fd66e",
+      "cashierId": "f73130cd-df9b-443e-8b6b-82b50b99f6e6",
+      "eventType": "drawer_open",
+      "amount": 0,
+      "metadata": {
+        "reason": "No sale"
+      },
+      "timestamp": "2025-12-14T01:54:32.894Z"
+    }
+  ],
+  "suspiciousEvents": [
+    {
+      "id": "e3776657-d3c9-4ce4-9ea6-c26bd4d84eca",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "locationId": "d7bde4f7-cb5b-4e94-9486-e6959ccefc8b",
+      "registerId": "596bd4a6-5426-4102-aafa-20072b4fd66e",
+      "cameraId": "c295764f-d31a-4efb-a68c-48023c6b40c5",
+      "cashierId": "f73130cd-df9b-443e-8b6b-82b50b99f6e6",
+      "posEventId": "04e3659d-1380-4ed0-a385-e94e12424f56",
+      "type": "excessive_refunds",
+      "confidenceScore": 0.71,
+      "clipStorageKey": "",
+      "thumbnailStorageKey": "https://peach.blender.org/wp-content/uploads/title_anouncement.jpg",
+      "stillFrameStorageKeys": [
+        "https://peach.blender.org/wp-content/uploads/title_anouncement.jpg"
+      ],
+      "clipDurationSeconds": 10,
+      "clipPreRollMs": 2500,
+      "clipPostRollMs": 6500,
+      "timestamp": "2025-12-14T01:46:32.894Z",
+      "status": "new"
+    },
+    {
+      "id": "5b7a6ace-86f5-47dd-826e-2856edef4e27",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "locationId": "d7bde4f7-cb5b-4e94-9486-e6959ccefc8b",
+      "registerId": "596bd4a6-5426-4102-aafa-20072b4fd66e",
+      "cameraId": "c295764f-d31a-4efb-a68c-48023c6b40c5",
+      "cashierId": "f73130cd-df9b-443e-8b6b-82b50b99f6e6",
+      "posEventId": "c25fd5af-3c6f-4dbf-a6f5-15ad322f5bea",
+      "type": "drawer_no_sale",
+      "confidenceScore": 0.64,
+      "clipStorageKey": "",
+      "thumbnailStorageKey": "https://peach.blender.org/wp-content/uploads/title_anouncement.jpg",
+      "stillFrameStorageKeys": [
+        "https://peach.blender.org/wp-content/uploads/title_anouncement.jpg"
+      ],
+      "clipDurationSeconds": 9,
+      "clipPreRollMs": 2000,
+      "clipPostRollMs": 5000,
+      "timestamp": "2025-12-14T01:54:32.894Z",
+      "status": "new"
+    }
+  ],
+  "aiAnalyses": [],
+  "aiAnalysisItems": [],
+  "plans": [
+    {
+      "id": "plan-starter",
+      "name": "Starter",
+      "price": 0,
+      "currency": "USD",
+      "features": [
+        "pos-events",
+        "vision",
+        "twelve-labs"
+      ],
+      "capabilities": {
+        "canUseAnalyze": true,
+        "canUseTwelveLabs": true,
+        "canLinkCameras": true,
+        "canUsePosIntegration": true,
+        "canViewRealPosKeys": true,
+        "canUseWhatsAppAlerts": false,
+        "canUseKnowledgeBase": false,
+        "canUseReports": false,
+        "canUseAiSummaries": false,
+        "canUseSecurityInsights": true,
+        "canUseSecuritySignals": false,
+        "canUseTenantNotifications": true
+      },
+      "maxRegistersPerLocation": 2,
+      "maxCamerasPerLocation": 2,
+      "limits": {
+        "registers": 2,
+        "users": 5,
+        "locations": 1,
+        "monthlyAnalyzeLimit": 600,
+        "monthlyTwelveLabsMinutes": 450
+      },
+      "createdAt": "2025-12-14T01:56:28.074Z",
+      "updatedAt": "2025-12-15T23:27:13.565Z"
+    },
+    {
+      "id": "plan-trial",
+      "name": "Trial",
+      "description": "Free trial — Starter capabilities with POS & camera linking disabled",
+      "price": 0,
+      "amount": 0,
+      "currency": "USD",
+      "interval": "trial",
+      "features": [
+        "pos-events",
+        "vision",
+        "twelve-labs"
+      ],
+      "capabilities": {
+        "canUseAnalyze": true,
+        "canUseTwelveLabs": true,
+        "canLinkCameras": false,
+        "canUsePosIntegration": false,
+        "canViewRealPosKeys": false,
+        "canUseWhatsAppAlerts": false,
+        "canUseKnowledgeBase": false,
+        "canUseReports": false,
+        "canUseAiSummaries": false,
+        "canUseSecurityInsights": false,
+        "canUseSecuritySignals": false,
+        "canUseTenantNotifications": false
+      },
+      "maxRegistersPerLocation": 2,
+      "maxCamerasPerLocation": 0,
+      "limits": {
+        "registers": 2,
+        "users": 5,
+        "locations": 1,
+        "monthlyAnalyzeLimit": 600,
+        "monthlyTwelveLabsMinutes": 450
+      },
+      "createdAt": "2025-12-14T01:56:28.086Z",
+      "updatedAt": "2025-12-15T23:27:13.565Z"
+    },
+    {
+      "id": "plan-pro",
+      "name": "Pro",
+      "price": 0,
+      "currency": "USD",
+      "features": [
+        "pos-events",
+        "vision",
+        "twelve-labs"
+      ],
+      "capabilities": {
+        "canUseAnalyze": true,
+        "canUseTwelveLabs": true,
+        "canLinkCameras": true,
+        "canUsePosIntegration": true,
+        "canViewRealPosKeys": true,
+        "canUseWhatsAppAlerts": false,
+        "canUseKnowledgeBase": false,
+        "canUseReports": false,
+        "canUseAiSummaries": false,
+        "canUseSecurityInsights": true,
+        "canUseSecuritySignals": true,
+        "canUseTenantNotifications": true
+      },
+      "maxRegistersPerLocation": 5,
+      "maxCamerasPerLocation": 5,
+      "limits": {
+        "registers": 5,
+        "users": 5,
+        "locations": 1,
+        "monthlyAnalyzeLimit": 900,
+        "monthlyTwelveLabsMinutes": 700
+      },
+      "createdAt": "2025-12-14T01:56:28.086Z",
+      "updatedAt": "2025-12-15T23:27:13.565Z"
+    },
+    {
+      "id": "plan-ultra-pro",
+      "name": "Ultra Pro",
+      "price": 0,
+      "currency": "USD",
+      "features": [
+        "pos-events",
+        "vision-full",
+        "whatsapp-alerts",
+        "ai-summaries",
+        "knowledge-base-ai",
+        "twelve-labs"
+      ],
+      "capabilities": {
+        "canUseAnalyze": true,
+        "canUseTwelveLabs": true,
+        "canViewRealPosKeys": true,
+        "canLinkCameras": true,
+        "canUsePosIntegration": true,
+        "canUseWhatsAppAlerts": true,
+        "canUseKnowledgeBase": true,
+        "canUseReports": false,
+        "canUseAiSummaries": true,
+        "canUseSecurityInsights": true,
+        "canUseSecuritySignals": true,
+        "canUseTenantNotifications": true
+      },
+      "maxRegistersPerLocation": 6,
+      "maxCamerasPerLocation": 6,
+      "limits": {
+        "registers": 6,
+        "users": 5,
+        "locations": 1,
+        "monthlyAnalyzeLimit": 1200,
+        "monthlyTwelveLabsMinutes": 900
+      },
+      "createdAt": "2025-12-14T01:56:28.086Z",
+      "updatedAt": "2025-12-15T23:27:13.566Z"
+    },
+    {
+      "id": "plan-vision",
+      "name": "Vision",
+      "price": 0,
+      "currency": "USD",
+      "features": [
+        "pos-events",
+        "vision-full",
+        "reports",
+        "whatsapp-alerts",
+        "ai-summaries",
+        "knowledge-base-ai",
+        "twelve-labs"
+      ],
+      "capabilities": {
+        "canUseAnalyze": true,
+        "canUseTwelveLabs": true,
+        "canViewRealPosKeys": true,
+        "canLinkCameras": true,
+        "canUsePosIntegration": true,
+        "canUseWhatsAppAlerts": true,
+        "canUseKnowledgeBase": true,
+        "canUseReports": true,
+        "canUseAiSummaries": true,
+        "canUseSecurityInsights": true,
+        "canUseSecuritySignals": true,
+        "canUseTenantNotifications": true
+      },
+      "maxRegistersPerLocation": 11,
+      "maxCamerasPerLocation": 11,
+      "limits": {
+        "registers": 11,
+        "users": 5,
+        "locations": 1,
+        "monthlyAnalyzeLimit": 1800,
+        "monthlyTwelveLabsMinutes": 1300
+      },
+      "createdAt": "2025-12-14T01:56:28.086Z",
+      "updatedAt": "2025-12-15T23:27:13.566Z"
+    },
+    {
+      "id": "plan-pro-vision",
+      "name": "Pro Vision",
+      "price": 0,
+      "currency": "USD",
+      "features": [
+        "pos-events",
+        "vision-full",
+        "reports",
+        "whatsapp-alerts",
+        "ai-summaries",
+        "knowledge-base-ai",
+        "twelve-labs"
+      ],
+      "capabilities": {
+        "canUseAnalyze": true,
+        "canUseTwelveLabs": true,
+        "canViewRealPosKeys": true,
+        "canLinkCameras": true,
+        "canUsePosIntegration": true,
+        "canUseWhatsAppAlerts": true,
+        "canUseKnowledgeBase": true,
+        "canUseReports": true,
+        "canUseAiSummaries": true,
+        "canUseSecurityInsights": true,
+        "canUseSecuritySignals": true,
+        "canUseTenantNotifications": true
+      },
+      "maxRegistersPerLocation": 20,
+      "maxCamerasPerLocation": 20,
+      "limits": {
+        "registers": 20,
+        "users": 5,
+        "locations": 1,
+        "monthlyAnalyzeLimit": 5500,
+        "monthlyTwelveLabsMinutes": 4000
+      },
+      "createdAt": "2025-12-14T01:56:28.086Z",
+      "updatedAt": "2025-12-15T23:27:13.566Z"
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "1756384f-411c-4be2-97f0-94c8d6f51797",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "planId": "plan-trial",
+      "status": "trial",
+      "billingMethod": "stripe",
+      "billingCycleDays": 30,
+      "trialEndDate": "2025-12-28T01:56:32.894Z",
+      "nextBillingDate": "2026-01-13T01:56:32.894Z",
+      "externalPaymentId": "sub_demo_001",
+      "createdAt": "2025-12-14T01:56:32.894Z"
+    }
+  ],
+  "alertRules": [
+    {
+      "id": "173c37f7-92c7-4951-9392-f1e9e6029735",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "type": "excessive_refunds",
+      "threshold": 3,
+      "channels": [
+        "email",
+        "web"
+      ],
+      "isActive": true,
+      "createdAt": "2025-12-14T01:56:32.894Z",
+      "severity": "medium"
+    }
+  ],
+  "paymentRecords": [
+    {
+      "id": "de988ce1-4eb5-46a8-b2bd-dffdb794d1b4",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "planId": "plan-pro",
+      "amountCents": 14900,
+      "currency": "USD",
+      "status": "paid",
+      "type": "renewal",
+      "createdAt": "2025-12-14T01:56:32.894Z",
+      "method": "stripe",
+      "reference": null,
+      "notes": null
+    },
+    {
+      "id": "e4114539-d3d3-41a7-8384-6af70423fe8d",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "planId": "plan-pro",
+      "amountCents": 14900,
+      "currency": "USD",
+      "status": "paid",
+      "type": "activation",
+      "createdAt": "2025-11-19T01:56:32.894Z",
+      "method": "stripe",
+      "reference": null,
+      "notes": null
+    }
+  ],
+  "toolUsage": [
+    {
+      "id": "a63f2078-291f-4f02-ae0c-daee6264bbed",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "toolKey": "pos_monitoring",
+      "count": 120,
+      "lastUsedAt": "2025-12-14T01:56:32.894Z"
+    },
+    {
+      "id": "b566a58d-2ec6-4765-a247-14a6b17babd3",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "toolKey": "suspicious_events",
+      "count": 12,
+      "lastUsedAt": "2025-12-14T01:56:32.894Z"
+    },
+    {
+      "id": "b506a729-4a0d-475f-bf63-72fbccebd371",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "toolKey": "alerts",
+      "count": 6,
+      "lastUsedAt": "2025-12-14T01:56:32.894Z"
+    },
+    {
+      "id": "c30a3999-050b-4030-9d07-c2ee54b6efa5",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "toolKey": "reports",
+      "count": 3,
+      "lastUsedAt": "2025-12-14T01:56:32.894Z"
+    }
+  ],
+  "invoices": [],
+  "metrics": {
+    "routes": {},
+    "clipProcessing": [],
+    "api": {
+      "POST /login": {
+        "count": 12,
+        "totalMs": 10208,
+        "samples": [
+          281,
+          515,
+          150,
+          5182,
+          209,
+          923,
+          829,
+          218,
+          532,
+          185,
+          540,
+          644
+        ],
+        "lastRequestAt": "2025-12-15T14:06:31.892Z",
+        "tenants": {},
+        "role": null
+      },
+      "GET /account/profile": {
+        "count": 11,
+        "totalMs": 2744,
+        "samples": [
+          142,
+          23,
+          1841,
+          22,
+          191,
+          17,
+          49,
+          156,
+          6,
+          167,
+          130
+        ],
+        "lastRequestAt": "2025-12-15T14:06:32.039Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 9,
+            "totalMs": 2721
+          }
+        },
+        "role": "business_user"
+      },
+      "POST /usage/tools": {
+        "count": 86,
+        "totalMs": 28382,
+        "samples": [
+          112,
+          145,
+          242,
+          361,
+          333,
+          65,
+          54,
+          350,
+          311,
+          202,
+          161,
+          347,
+          385,
+          97,
+          111,
+          48,
+          64,
+          64,
+          102,
+          171,
+          133,
+          3184,
+          680,
+          920,
+          949,
+          190,
+          26,
+          134,
+          41,
+          45,
+          34,
+          182,
+          200,
+          234,
+          330,
+          628,
+          1232,
+          50,
+          33,
+          277,
+          306,
+          87,
+          74,
+          111,
+          269,
+          111,
+          169,
+          331,
+          182,
+          289
+        ],
+        "lastRequestAt": "2025-12-15T14:08:38.049Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 78,
+            "totalMs": 27829
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /cameras": {
+        "count": 83,
+        "totalMs": 13952,
+        "samples": [
+          93,
+          59,
+          100,
+          102,
+          218,
+          191,
+          82,
+          50,
+          255,
+          113,
+          96,
+          33,
+          44,
+          20,
+          227,
+          101,
+          71,
+          40,
+          106,
+          95,
+          41,
+          52,
+          97,
+          28,
+          114,
+          69,
+          390,
+          190,
+          212,
+          58,
+          711,
+          152,
+          18,
+          91,
+          198,
+          113,
+          61,
+          961,
+          88,
+          89,
+          43,
+          108,
+          55,
+          127,
+          64,
+          102,
+          81,
+          239,
+          94,
+          97
+        ],
+        "lastRequestAt": "2025-12-15T14:08:38.156Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 79,
+            "totalMs": 13718
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /registers": {
+        "count": 76,
+        "totalMs": 14862,
+        "samples": [
+          833,
+          59,
+          282,
+          119,
+          43,
+          115,
+          120,
+          30,
+          101,
+          154,
+          100,
+          92,
+          42,
+          336,
+          183,
+          45,
+          64,
+          73,
+          175,
+          90,
+          98,
+          90,
+          214,
+          312,
+          75,
+          210,
+          91,
+          170,
+          70,
+          515,
+          219,
+          706,
+          211,
+          11,
+          14,
+          169,
+          204,
+          1046,
+          90,
+          239,
+          81,
+          111,
+          51,
+          48,
+          155,
+          52,
+          107,
+          284,
+          107,
+          95
+        ],
+        "lastRequestAt": "2025-12-15T14:08:38.170Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 74,
+            "totalMs": 14837
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /incidents": {
+        "count": 26,
+        "totalMs": 11848,
+        "samples": [
+          1023,
+          108,
+          256,
+          149,
+          1746,
+          769,
+          175,
+          93,
+          496,
+          184,
+          311,
+          183,
+          250,
+          161,
+          1060,
+          40,
+          482,
+          273,
+          260,
+          68,
+          248,
+          30,
+          1254,
+          1880,
+          284,
+          65
+        ],
+        "lastRequestAt": "2025-12-15T02:28:37.188Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 26,
+            "totalMs": 11848
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /clips": {
+        "count": 45,
+        "totalMs": 8572,
+        "samples": [
+          506,
+          120,
+          217,
+          73,
+          73,
+          62,
+          166,
+          80,
+          168,
+          74,
+          1560,
+          89,
+          234,
+          136,
+          113,
+          54,
+          105,
+          47,
+          276,
+          204,
+          111,
+          152,
+          302,
+          112,
+          146,
+          101,
+          74,
+          143,
+          48,
+          634,
+          158,
+          22,
+          102,
+          142,
+          81,
+          810,
+          127,
+          167,
+          63,
+          170,
+          118,
+          110,
+          54,
+          156,
+          112
+        ],
+        "lastRequestAt": "2025-12-15T14:08:38.193Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 43,
+            "totalMs": 8448
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /suspicious-events": {
+        "count": 18,
+        "totalMs": 1478,
+        "samples": [
+          76,
+          28,
+          39,
+          81,
+          112,
+          20,
+          429,
+          136,
+          49,
+          31,
+          33,
+          57,
+          30,
+          65,
+          38,
+          55,
+          86,
+          113
+        ],
+        "lastRequestAt": "2025-12-15T14:03:51.689Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 14,
+            "totalMs": 1147
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /clips/:id": {
+        "count": 3,
+        "totalMs": 210,
+        "samples": [
+          97,
+          65,
+          48
+        ],
+        "lastRequestAt": "2025-12-14T02:35:24.364Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 3,
+            "totalMs": 210
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /clips/:id/url": {
+        "count": 32,
+        "totalMs": 2707,
+        "samples": [
+          81,
+          153,
+          85,
+          16,
+          57,
+          80,
+          151,
+          88,
+          46,
+          164,
+          54,
+          80,
+          26,
+          77,
+          75,
+          88,
+          133,
+          71,
+          24,
+          52,
+          72,
+          77,
+          74,
+          94,
+          65,
+          166,
+          158,
+          62,
+          110,
+          83,
+          80,
+          65
+        ],
+        "lastRequestAt": "2025-12-15T14:10:16.628Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 30,
+            "totalMs": 2574
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /suspicious-events/clip-demo-2/analysis": {
+        "count": 7,
+        "totalMs": 795,
+        "samples": [
+          109,
+          138,
+          34,
+          60,
+          22,
+          243,
+          189
+        ],
+        "lastRequestAt": "2025-12-15T14:10:16.711Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 6,
+            "totalMs": 773
+          }
+        },
+        "role": "business_user"
+      },
+      "POST /suspicious-events/clip-demo-2/analyze": {
+        "count": 4,
+        "totalMs": 9241,
+        "samples": [
+          2266,
+          2218,
+          2209,
+          2548
+        ],
+        "lastRequestAt": "2025-12-15T02:53:30.194Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 4,
+            "totalMs": 9241
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /suspicious-events/clip-demo-3/analysis": {
+        "count": 8,
+        "totalMs": 879,
+        "samples": [
+          101,
+          83,
+          83,
+          247,
+          127,
+          170,
+          30,
+          38
+        ],
+        "lastRequestAt": "2025-12-15T14:09:30.692Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 8,
+            "totalMs": 879
+          }
+        },
+        "role": "business_user"
+      },
+      "POST /refresh": {
+        "count": 13,
+        "totalMs": 4051,
+        "samples": [
+          608,
+          786,
+          35,
+          29,
+          8,
+          15,
+          790,
+          252,
+          728,
+          2,
+          376,
+          417,
+          5
+        ],
+        "lastRequestAt": "2025-12-15T14:03:51.561Z",
+        "tenants": {},
+        "role": null
+      },
+      "GET /suspicious-events/clip-demo-1/analysis": {
+        "count": 13,
+        "totalMs": 1853,
+        "samples": [
+          119,
+          54,
+          149,
+          192,
+          52,
+          113,
+          113,
+          132,
+          147,
+          148,
+          224,
+          202,
+          208
+        ],
+        "lastRequestAt": "2025-12-15T14:08:45.498Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 12,
+            "totalMs": 1801
+          }
+        },
+        "role": "business_user"
+      },
+      "POST /suspicious-events/clip-demo-3/analyze": {
+        "count": 6,
+        "totalMs": 34203,
+        "samples": [
+          2497,
+          21020,
+          2764,
+          2639,
+          2729,
+          2554
+        ],
+        "lastRequestAt": "2025-12-15T14:10:09.658Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 6,
+            "totalMs": 34203
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /tenant/overview": {
+        "count": 14,
+        "totalMs": 3707,
+        "samples": [
+          1190,
+          452,
+          24,
+          44,
+          364,
+          125,
+          55,
+          227,
+          273,
+          110,
+          287,
+          149,
+          176,
+          231
+        ],
+        "lastRequestAt": "2025-12-15T14:06:32.605Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 14,
+            "totalMs": 3707
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /tenant/timeline": {
+        "count": 8,
+        "totalMs": 714,
+        "samples": [
+          122,
+          50,
+          123,
+          23,
+          20,
+          16,
+          247,
+          113
+        ],
+        "lastRequestAt": "2025-12-14T04:22:24.888Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 6,
+            "totalMs": 678
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /tenant/incidents/:id": {
+        "count": 8,
+        "totalMs": 3540,
+        "samples": [
+          99,
+          55,
+          56,
+          2931,
+          76,
+          67,
+          119,
+          137
+        ],
+        "lastRequestAt": "2025-12-14T04:22:47.726Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 8,
+            "totalMs": 3540
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /incidents/:id": {
+        "count": 2,
+        "totalMs": 756,
+        "samples": [
+          494,
+          262
+        ],
+        "lastRequestAt": "2025-12-14T02:52:40.117Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 2,
+            "totalMs": 756
+          }
+        },
+        "role": "business_user"
+      },
+      "PATCH /tenant/incidents/:id/status": {
+        "count": 3,
+        "totalMs": 343,
+        "samples": [
+          157,
+          148,
+          38
+        ],
+        "lastRequestAt": "2025-12-14T02:52:33.843Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 3,
+            "totalMs": 343
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /alerts": {
+        "count": 2,
+        "totalMs": 78,
+        "samples": [
+          26,
+          52
+        ],
+        "lastRequestAt": "2025-12-14T02:52:50.506Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 2,
+            "totalMs": 78
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /alert-rules": {
+        "count": 2,
+        "totalMs": 72,
+        "samples": [
+          46,
+          26
+        ],
+        "lastRequestAt": "2025-12-14T02:52:50.492Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 2,
+            "totalMs": 72
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /notifications/logs": {
+        "count": 4,
+        "totalMs": 186,
+        "samples": [
+          45,
+          69,
+          44,
+          28
+        ],
+        "lastRequestAt": "2025-12-14T23:45:52.523Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 2,
+            "totalMs": 114
+          }
+        },
+        "role": "super_admin"
+      },
+      "GET /notifications/preferences": {
+        "count": 2,
+        "totalMs": 180,
+        "samples": [
+          119,
+          61
+        ],
+        "lastRequestAt": "2025-12-14T02:52:53.620Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 2,
+            "totalMs": 180
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /suspicious-events/:id/analysis": {
+        "count": 1,
+        "totalMs": 101,
+        "samples": [
+          101
+        ],
+        "lastRequestAt": "2025-12-14T04:20:10.828Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 1,
+            "totalMs": 101
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /local": {
+        "count": 1,
+        "totalMs": 47,
+        "samples": [
+          47
+        ],
+        "lastRequestAt": "2025-12-14T04:20:10.917Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 1,
+            "totalMs": 47
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /clips/:id/stream": {
+        "count": 1,
+        "totalMs": 215,
+        "samples": [
+          215
+        ],
+        "lastRequestAt": "2025-12-14T04:20:11.107Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 1,
+            "totalMs": 215
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /tenant/cameras/:cameraId/history": {
+        "count": 2,
+        "totalMs": 310,
+        "samples": [
+          257,
+          53
+        ],
+        "lastRequestAt": "2025-12-14T04:23:07.789Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 2,
+            "totalMs": 310
+          }
+        },
+        "role": "business_user"
+      },
+      "POST /suspicious-events/clip-demo-1/analyze": {
+        "count": 6,
+        "totalMs": 19451,
+        "samples": [
+          2338,
+          6159,
+          2285,
+          2269,
+          3073,
+          3327
+        ],
+        "lastRequestAt": "2025-12-15T14:09:14.862Z",
+        "tenants": {
+          "tenant-demo": {
+            "count": 6,
+            "totalMs": 19451
+          }
+        },
+        "role": "business_user"
+      },
+      "GET /plan-requests": {
+        "count": 6,
+        "totalMs": 558,
+        "samples": [
+          189,
+          118,
+          61,
+          56,
+          99,
+          35
+        ],
+        "lastRequestAt": "2025-12-15T01:10:56.138Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /plans": {
+        "count": 10,
+        "totalMs": 668,
+        "samples": [
+          249,
+          71,
+          45,
+          62,
+          60,
+          64,
+          52,
+          33,
+          13,
+          19
+        ],
+        "lastRequestAt": "2025-12-15T01:10:57.376Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /tenants": {
+        "count": 12,
+        "totalMs": 1548,
+        "samples": [
+          375,
+          35,
+          80,
+          60,
+          48,
+          53,
+          55,
+          114,
+          520,
+          69,
+          66,
+          73
+        ],
+        "lastRequestAt": "2025-12-15T01:10:56.125Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /analytics": {
+        "count": 8,
+        "totalMs": 3092,
+        "samples": [
+          126,
+          138,
+          104,
+          218,
+          666,
+          1355,
+          76,
+          409
+        ],
+        "lastRequestAt": "2025-12-15T01:10:58.993Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /analytics/ai-usage": {
+        "count": 7,
+        "totalMs": 1077,
+        "samples": [
+          101,
+          82,
+          69,
+          63,
+          97,
+          617,
+          48
+        ],
+        "lastRequestAt": "2025-12-15T01:10:58.547Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /system-health": {
+        "count": 8,
+        "totalMs": 2858,
+        "samples": [
+          138,
+          85,
+          81,
+          145,
+          710,
+          1290,
+          55,
+          354
+        ],
+        "lastRequestAt": "2025-12-15T01:10:58.957Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /analytics/tool-usage": {
+        "count": 8,
+        "totalMs": 2082,
+        "samples": [
+          78,
+          103,
+          67,
+          86,
+          641,
+          673,
+          54,
+          380
+        ],
+        "lastRequestAt": "2025-12-15T01:10:59.000Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /analytics/subscription-summary": {
+        "count": 7,
+        "totalMs": 1250,
+        "samples": [
+          69,
+          337,
+          111,
+          65,
+          462,
+          159,
+          47
+        ],
+        "lastRequestAt": "2025-12-15T01:10:58.491Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /analytics/docs-usage": {
+        "count": 7,
+        "totalMs": 1950,
+        "samples": [
+          40,
+          317,
+          93,
+          67,
+          86,
+          1296,
+          51
+        ],
+        "lastRequestAt": "2025-12-15T01:10:58.526Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /analytics/locations": {
+        "count": 7,
+        "totalMs": 1132,
+        "samples": [
+          132,
+          366,
+          87,
+          192,
+          200,
+          57,
+          98
+        ],
+        "lastRequestAt": "2025-12-15T01:10:58.614Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /ai": {
+        "count": 7,
+        "totalMs": 536,
+        "samples": [
+          51,
+          255,
+          80,
+          19,
+          45,
+          56,
+          30
+        ],
+        "lastRequestAt": "2025-12-15T01:10:58.550Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /analytics/revenue": {
+        "count": 7,
+        "totalMs": 2305,
+        "samples": [
+          201,
+          352,
+          172,
+          189,
+          762,
+          509,
+          120
+        ],
+        "lastRequestAt": "2025-12-15T01:10:58.537Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /analytics/top-tenants": {
+        "count": 7,
+        "totalMs": 1750,
+        "samples": [
+          154,
+          286,
+          137,
+          187,
+          779,
+          99,
+          108
+        ],
+        "lastRequestAt": "2025-12-15T01:10:58.555Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /twelve-labs-usage": {
+        "count": 6,
+        "totalMs": 759,
+        "samples": [
+          92,
+          33,
+          91,
+          43,
+          408,
+          92
+        ],
+        "lastRequestAt": "2025-12-15T01:09:42.594Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /analyze-runs": {
+        "count": 6,
+        "totalMs": 695,
+        "samples": [
+          119,
+          27,
+          51,
+          75,
+          287,
+          136
+        ],
+        "lastRequestAt": "2025-12-15T01:09:42.552Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /analytics/performance": {
+        "count": 4,
+        "totalMs": 738,
+        "samples": [
+          36,
+          587,
+          54,
+          61
+        ],
+        "lastRequestAt": "2025-12-15T01:09:43.172Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /analytics/telemetry-health": {
+        "count": 6,
+        "totalMs": 352,
+        "samples": [
+          22,
+          36,
+          119,
+          118,
+          36,
+          21
+        ],
+        "lastRequestAt": "2025-12-15T01:09:48.716Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /analytics/insights": {
+        "count": 4,
+        "totalMs": 372,
+        "samples": [
+          164,
+          65,
+          103,
+          40
+        ],
+        "lastRequestAt": "2025-12-15T01:09:48.812Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /analytics/predictive-signals": {
+        "count": 2,
+        "totalMs": 429,
+        "samples": [
+          321,
+          108
+        ],
+        "lastRequestAt": "2025-12-14T23:45:48.983Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /notifications/usage": {
+        "count": 2,
+        "totalMs": 122,
+        "samples": [
+          52,
+          70
+        ],
+        "lastRequestAt": "2025-12-14T23:45:52.594Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /notifications/overview": {
+        "count": 2,
+        "totalMs": 109,
+        "samples": [
+          73,
+          36
+        ],
+        "lastRequestAt": "2025-12-14T23:45:52.649Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /audit-logs": {
+        "count": 4,
+        "totalMs": 276,
+        "samples": [
+          27,
+          57,
+          56,
+          136
+        ],
+        "lastRequestAt": "2025-12-14T23:45:53.848Z",
+        "tenants": {},
+        "role": "super_admin"
+      },
+      "GET /twelvelabs": {
+        "count": 1,
+        "totalMs": 1975,
+        "samples": [
+          1975
+        ],
+        "lastRequestAt": "2025-12-15T03:24:08.645Z",
+        "tenants": {},
+        "role": null
+      },
+      "GET /favicon.ico": {
+        "count": 1,
+        "totalMs": 7,
+        "samples": [
+          7
+        ],
+        "lastRequestAt": "2025-12-15T03:24:08.923Z",
+        "tenants": {},
+        "role": null
+      }
+    }
+  },
+  "auditLogs": [
+    {
+      "id": "44501b07-7c37-446b-aaa5-8078ce610c98",
+      "action": "user.login",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "userId": "9ff62e7b-0283-49e4-8084-213310010891",
+      "meta": {
+        "email": "owner@demomart.test"
+      },
+      "createdAt": "2025-12-14T01:56:33.465Z"
+    },
+    {
+      "id": "5e6d3ffb-c434-4904-911c-7966cc962fea",
+      "action": "incidents.list",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "userId": "9ff62e7b-0283-49e4-8084-213310010891",
+      "meta": {
+        "count": 0
+      },
+      "createdAt": "2025-12-14T01:56:33.508Z"
+    },
+    {
+      "id": "7ee0268b-05a1-4558-b3ff-cab25f0b07f9",
+      "action": "INCIDENTS_VIEWED",
+      "tenantId": "714e4a4d-7e4c-4830-b561-edba1e89c825",
+      "userId": "9ff62e7b-0283-49e4-8084-213310010891",
+      "meta": {
+        "count": 0,
+        "total": 0,
+        "page": 1
+      },
+      "createdAt": "2025-12-14T01:56:33.512Z"
+    }
+  ],
+  "notificationPreferences": [],
+  "notificationLogs": [],
+  "notificationJobs": [],
+  "notificationUsage": [],
+  "securityNotifications": [],
+  "incidentNotes": [],
+  "digestLogs": [],
+  "refreshTokens": [
+    {
+      "id": "6aa12bf5-624f-4e0d-b272-35218b49935a",
+      "userId": "9ff62e7b-0283-49e4-8084-213310010891",
+      "tokenHash": "94e0820e74b03c7413fbc2e018c89d0948af1e214cc41be86a5db79fcbe0c3c5",
+      "expiresAt": "2025-12-21T01:56:33.469Z",
+      "createdAt": "2025-12-14T01:56:33.469Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "replacedByTokenId": null,
+      "meta": {
+        "userAgent": null,
+        "ip": "::ffff:127.0.0.1"
+      }
+    }
+  ],
+  "passwordResetTokens": [],
+  "whatsappMessages": [],
+  "whatsappMenus": [],
+  "whatsappMenuItems": [],
+  "whatsappBroadcasts": [],
+  "whatsappBroadcastRecipients": [],
+  "whatsappConfigs": [],
+  "knowledgeDocs": [],
+  "knowledgeEmbeddings": [],
+  "suspiciousAiEvents": [],
+  "aiLogs": [],
+  "cameraDetections": [],
+  "cameraHeartbeats": [],
+  "registerPosMappings": [],
+  "billingHistory": [],
+  "analyzeRuns": [
+    {
+      "id": "5868007a-ecf6-4794-a579-a33e9c407e4b",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-2",
+      "timestamp": "2025-12-14T02:03:37.489Z",
+      "createdAt": "2025-12-14T02:03:37.489Z"
+    },
+    {
+      "id": "40f6a28e-0bc5-4c0a-9b7c-0b3539e12c68",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-2",
+      "timestamp": "2025-12-14T02:03:42.306Z",
+      "createdAt": "2025-12-14T02:03:42.306Z"
+    },
+    {
+      "id": "39a7c880-99ab-4f53-86a1-9c846dde123d",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-3",
+      "timestamp": "2025-12-14T02:33:20.181Z",
+      "createdAt": "2025-12-14T02:33:20.181Z"
+    },
+    {
+      "id": "1a726a62-ff3f-495e-ac6f-c3f063e34144",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-3",
+      "timestamp": "2025-12-14T04:19:37.631Z",
+      "createdAt": "2025-12-14T04:19:37.631Z"
+    },
+    {
+      "id": "9e22d2a2-bbca-48cc-bf07-ffa59dbd171d",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-3",
+      "timestamp": "2025-12-14T04:20:25.542Z",
+      "createdAt": "2025-12-14T04:20:25.542Z"
+    },
+    {
+      "id": "fc8385fa-6a6d-4df9-8930-335ac6370eb3",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-1",
+      "timestamp": "2025-12-14T04:24:22.423Z",
+      "createdAt": "2025-12-14T04:24:22.423Z"
+    },
+    {
+      "id": "4e0288e6-0525-4945-a118-fb63fee43175",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-1",
+      "timestamp": "2025-12-15T01:04:56.691Z",
+      "createdAt": "2025-12-15T01:04:56.691Z"
+    },
+    {
+      "id": "c4fd06fc-600f-4db5-8d31-2f027f2233a2",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-1",
+      "timestamp": "2025-12-15T01:07:04.945Z",
+      "createdAt": "2025-12-15T01:07:04.945Z"
+    },
+    {
+      "id": "61a1fcb1-686f-4362-9e7d-8797dd318ac8",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-1",
+      "timestamp": "2025-12-15T01:07:15.247Z",
+      "createdAt": "2025-12-15T01:07:15.248Z"
+    },
+    {
+      "id": "074a21e1-c0d4-4f80-9d45-b00418a0dbf8",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-2",
+      "timestamp": "2025-12-15T01:08:07.819Z",
+      "createdAt": "2025-12-15T01:08:07.819Z"
+    },
+    {
+      "id": "eeee8a47-b1d6-4c3d-aade-b9f617ad509e",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-3",
+      "timestamp": "2025-12-15T01:08:36.312Z",
+      "createdAt": "2025-12-15T01:08:36.312Z"
+    },
+    {
+      "id": "7a6addd7-370a-47f0-8b71-17ae09235cd7",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-1",
+      "timestamp": "2025-12-15T02:29:02.766Z",
+      "createdAt": "2025-12-15T02:29:02.766Z"
+    },
+    {
+      "id": "419b67d4-71cc-48e6-a0d6-0033ee0109ba",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-2",
+      "timestamp": "2025-12-15T02:53:30.117Z",
+      "createdAt": "2025-12-15T02:53:30.117Z"
+    },
+    {
+      "id": "9c105b08-4ab8-4aef-bffa-c4af2676f959",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-1",
+      "timestamp": "2025-12-15T14:09:14.778Z",
+      "createdAt": "2025-12-15T14:09:14.778Z"
+    },
+    {
+      "id": "803b5329-d811-4f45-9f5b-e489f2263242",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-3",
+      "timestamp": "2025-12-15T14:09:48.223Z",
+      "createdAt": "2025-12-15T14:09:48.223Z"
+    },
+    {
+      "id": "6270bfd9-c029-4a52-8332-8375b6543008",
+      "tenantId": "tenant-demo",
+      "suspiciousEventId": "clip-demo-3",
+      "timestamp": "2025-12-15T14:10:09.591Z",
+      "createdAt": "2025-12-15T14:10:09.591Z"
+    }
+  ],
+  "planRequests": [],
+  "twelveLabsUsageLogs": []
+}

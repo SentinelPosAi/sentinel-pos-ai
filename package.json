@@ -1,0 +1,13 @@
+{
+  "name": "sentinel-pos-ai",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "postinstall": "npm run build || true"
+  }
+}

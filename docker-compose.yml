@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sentinel
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: sentinel_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgres://sentinel:sentinel_password@db:5432/sentinel
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-sk_test_placeholder}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-whsec_placeholder}
+      STRIPE_PRICE_STARTER: ${STRIPE_PRICE_STARTER:-price_starter}
+      STRIPE_PRICE_PRO: ${STRIPE_PRICE_PRO:-price_pro}
+      STRIPE_PRICE_ENTERPRISE: ${STRIPE_PRICE_ENTERPRISE:-price_enterprise}
+    ports:
+      - "4000:4000"
+    command: ["node", "src/index.js"]
+
+  # frontend:
+  #   build: ./frontend
+  #   ports:
+  #     - "5173:4173"
+  #   command: ["npm", "run", "preview"]
+
+volumes:
+  db_data:
