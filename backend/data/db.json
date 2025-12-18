@@ -225,7 +225,7 @@
         "monthlyTwelveLabsMinutes": 450
       },
       "createdAt": "2025-12-14T01:56:28.074Z",
-      "updatedAt": "2025-12-15T23:27:13.565Z"
+      "updatedAt": "2025-12-18T23:14:21.732Z"
     },
     {
       "id": "plan-trial",
@@ -264,7 +264,7 @@
         "monthlyTwelveLabsMinutes": 450
       },
       "createdAt": "2025-12-14T01:56:28.086Z",
-      "updatedAt": "2025-12-15T23:27:13.565Z"
+      "updatedAt": "2025-12-18T23:14:21.732Z"
     },
     {
       "id": "plan-pro",
@@ -300,7 +300,7 @@
         "monthlyTwelveLabsMinutes": 700
       },
       "createdAt": "2025-12-14T01:56:28.086Z",
-      "updatedAt": "2025-12-15T23:27:13.565Z"
+      "updatedAt": "2025-12-18T23:14:21.732Z"
     },
     {
       "id": "plan-ultra-pro",
@@ -339,7 +339,7 @@
         "monthlyTwelveLabsMinutes": 900
       },
       "createdAt": "2025-12-14T01:56:28.086Z",
-      "updatedAt": "2025-12-15T23:27:13.566Z"
+      "updatedAt": "2025-12-18T23:14:21.732Z"
     },
     {
       "id": "plan-vision",
@@ -379,7 +379,7 @@
         "monthlyTwelveLabsMinutes": 1300
       },
       "createdAt": "2025-12-14T01:56:28.086Z",
-      "updatedAt": "2025-12-15T23:27:13.566Z"
+      "updatedAt": "2025-12-18T23:14:21.732Z"
     },
     {
       "id": "plan-pro-vision",
@@ -419,7 +419,7 @@
         "monthlyTwelveLabsMinutes": 4000
       },
       "createdAt": "2025-12-14T01:56:28.086Z",
-      "updatedAt": "2025-12-15T23:27:13.566Z"
+      "updatedAt": "2025-12-18T23:14:21.732Z"
     }
   ],
   "subscriptions": [
