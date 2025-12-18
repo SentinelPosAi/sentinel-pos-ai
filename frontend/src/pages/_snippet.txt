@@ -1,0 +1,40 @@
+              <Pill key="count" tone="contrast">{folder.incidentCount || 0} incidents</Pill>,
+              <Pill key="review" tone="contrast">{folder.reviewStatus || 'NEW'}</Pill>,
+              <Pill key="flag" tone="warn">Flagged</Pill>,
+            ];
+            const meta = [
+              `Flagged: ${formatDate(folder.flaggedAt)}`,
+              folder.flaggedByUserId ? `By: ${folder.flaggedByUserId}` : '',
+            ].filter(Boolean).join(' • ');
+            return (
+              <VideoPreviewCard
+                key={folder.id}
+                videoUrl={null}
+                posterUrl={folder.thumbnailUrl}
+                riskLevel={folder.highestRiskLevel || 'LOW'}
+                behavior={(folder.behaviorSummary || []).join(', ') || 'Flagged incidents'}
+                cameraName={folder.cameraName || folder.cameraId || 'Camera'}
+                registerName={folder.registerName || folder.registerId || 'Register'}
+                timestamp={formatDate(folder.createdAt || folder.flaggedAt)}
+                status={<Pill tone="contrast">{folder.reviewStatus || 'NEW'}</Pill>}
+                metaText={meta || 'Flagged evidence'}
+                badges={badges}
+                actions={[
+                  { label: 'Open evidence', variant: 'primary', onClick: () => navigate(`/app/incidents/${folder.id}`) },
+                  { label: 'View clip', onClick: () => folder.clipId && navigate(`/app/clips?clipId=${folder.clipId}&tab=analysis`) },
+                  { label: 'Update note', onClick: () => handleUpdateNote(folder), disabled: updating === folder.id },
+                  { label: 'Resolve / Unflag', onClick: () => handleUnflag(folder), disabled: updating === folder.id },
+                ]}
+              >
+                {folder.flagNote && <p className="muted">{folder.flagNote}</p>}
+              </VideoPreviewCard>
+              {folder.isFlagged && (
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.35rem', flexWrap: 'wrap' }}>
+                  <div className="card" style={{ padding: '0.35rem 0.5rem' }}>
+                    <details>
+                      <summary style={{ cursor: 'pointer' }}>
+                        ⬇️ Export {exporting[folder.id] ? `(Generating ${exporting[folder.id]}...)` : ''}
+                      </summary>
+                      <div className="stack-compact" style={{ marginTop: '0.35rem', gap: '0.25rem' }}>
+                        <button
+                          className="btn btn-secondary"
